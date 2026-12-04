@@ -7,7 +7,7 @@
 ## Project Overview
 This project implements a grayscale image format converter from **double-precision floating-point** (`0.0` to `1.0`) to **8-bit unsigned integer** (`0` to `255`) using C and x86-64 assembly (`imgCvtGrayDoubleToInt()`).
 
-Each pixel is mapped using the ratio and proportion equation:
+Each pixel is mapped using the ratio and proportion equation (floor is shown here but in essence we just too the truncate route instead of rounding):
 
 $$i = \lfloor f \times 255 \rfloor$$
 
@@ -35,9 +35,12 @@ $$i = \lfloor f \times 255 \rfloor$$
 ---
 
 ## Performance Analysis
-* **Scaling with Input Size:** Execution time scales linearly ($O(W \times H)$) as the number of pixels increases from $100$ to $1,000,000$.
-* **other points:** to be filled
-
+- **Scaling with Input Size:** Execution time scales linearly ( $O(W \times H)$ ) as the number of pixels increases from 100 to 1,000,000.
+- **x86 Uses Registers, C Uses The Stack:** This causes it to need to have multiple memory reads in an iteration
+- **Release Mode does Optimizations:** Debug mode doesn't do any optimizations, while release mode does some low level optimizations to the code depending ond the compiler. 
+## Performance Analysis
+- **Scaling with Input Size:** Execution time scales linearly ( $O(W \times H)$ ) as the number of pixels increases from 100 to 1,000,000.
+- **Register-Only Execution vs. Stack & Function Overhead:** The x86-64 assembly kernel keeps loop counters, pointers, and constants (`255.0`, `0.5`) pinned in CPU registers (`rax`, `rcx`, `rdx`, `xmm1`, `xmm2`) and rounds inline using `addsd` and `cvttsd2si`. In contrast, the C 
 ---
 
 ## Screenshots

@@ -13,8 +13,7 @@ void imgCvtGrayDoubleToInt(double* image, uint8_t* IntegerImage, long long int h
 }
 
 // c version of the conversion function
-void c_imgCvtGrayDoubleToInt(double* image, uint8_t* IntegerImage, long long int height, long long int width) {
-    long long int size = height * width;
+void c_imgCvtGrayDoubleToInt(double* image, uint8_t* IntegerImage, long long int size) {
     for (long long int i = 0; i < size; i++) {
         IntegerImage[i] = (uint8_t)llround(image[i] * 255.0);
     }
@@ -183,9 +182,10 @@ void run_benchmark_and_test(long long int height, long long int width, int runs,
 
     // 2. Time C reference kernel across 30 runs
     double total_c_ms = 0.0;
+    long long int size_c = height * width;
     for (int r = 0; r < runs; r++) {
         QueryPerformanceCounter(&start);
-        c_imgCvtGrayDoubleToInt(DoubleImage, ExpectedImage, height, width);
+        c_imgCvtGrayDoubleToInt(DoubleImage, ExpectedImage, size_c);
         QueryPerformanceCounter(&end);
         total_c_ms += (double)(end.QuadPart - start.QuadPart) * 1000.0 / freq.QuadPart;
     }
