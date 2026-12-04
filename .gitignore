@@ -1,0 +1,17 @@
+# Visual Studio cache & user-specific files
+.vs/
+*.user
+*.suo
+
+# Build output directories & intermediate artifacts
+x64/
+x86/
+Debug/
+Release/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.cod
+*.tlog
+*.log
