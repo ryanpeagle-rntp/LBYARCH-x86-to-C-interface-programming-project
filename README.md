@@ -35,12 +35,9 @@ $$i = \lfloor f \times 255 \rfloor$$
 ---
 
 ## Performance Analysis
-- **Scaling with Input Size:** Execution time scales linearly ( $O(W \times H)$ ) as the number of pixels increases from 100 to 1,000,000.
+- **Scaling with Input Size:** Execution time scales as the number of pixels increases from 100 to 1,000,000.
 - **x86 Uses Registers, C Uses The Stack:** This causes it to need to have multiple memory reads in an iteration
 - **Release Mode does Optimizations:** Debug mode doesn't do any optimizations, while release mode does some low level optimizations to the code depending ond the compiler. 
-## Performance Analysis
-- **Scaling with Input Size:** Execution time scales linearly ( $O(W \times H)$ ) as the number of pixels increases from 100 to 1,000,000.
-- **Register-Only Execution vs. Stack & Function Overhead:** The x86-64 assembly kernel keeps loop counters, pointers, and constants (`255.0`, `0.5`) pinned in CPU registers (`rax`, `rcx`, `rdx`, `xmm1`, `xmm2`) and rounds inline using `addsd` and `cvttsd2si`. In contrast, the C 
 ---
 
 ## Screenshots
