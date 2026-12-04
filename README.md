@@ -21,16 +21,16 @@ $$i = \lfloor f \times 255 \rfloor$$
 ### Debug Mode
 | Image Size ($W \times H$) | Total Pixels | C Kernel Avg Time (ms) | x86-64 ASM Kernel Avg Time (ms) | Correctness Check |
 | :--- | :--- | :--- | :--- | :--- |
-| $10 \times 10$ | 100 | `0.000083` | `0.000707` | PASS |
-| $100 \times 100$ | 10,000 | `0.004697` | `0.049593` | PASS |
-| $1000 \times 1000$ | 1,000,000 | `0.899430` | `4.997550` | PASS |
+| $10 \times 10$ | 100 | `0.000093` | `0.000603` | PASS |
+| $100 \times 100$ | 10,000 | `0.004700` | `0.043003` | PASS |
+| $1000 \times 1000$ | 1,000,000 | `0.747603` | `4.338580` | PASS |
 
 ### Release Mode
 | Image Size ($W \times H$) | Total Pixels | C Kernel Avg Time (ms) | x86-64 ASM Kernel Avg Time (ms) | Correctness Check |
 | :--- | :--- | :--- | :--- | :--- |
-| $10 \times 10$ | 100 | `0.000097` | `0.000400` | PASS |
-| $100 \times 100$ | 10,000 | `0.006970` | `0.030773` | PASS |
-| $1000 \times 1000$ | 1,000,000 | `0.845620` | `3.377527` | PASS |
+| $10 \times 10$ | 100 | `0.000090` | `0.000380` | PASS |
+| $100 \times 100$ | 10,000 | `0.006670` | `0.030837` | PASS |
+| $1000 \times 1000$ | 1,000,000 | `0.802577` | `3.232350` | PASS |
 
 ---
 
