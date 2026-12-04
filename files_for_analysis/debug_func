@@ -1,0 +1,62 @@
+
+; 16   : void c_imgCvtGrayDoubleToInt(double* image, uint8_t* IntegerImage, long long int size) {
+
+$LN6:
+  00000	4c 89 44 24 18	 mov	 QWORD PTR [rsp+24], r8
+  00005	48 89 54 24 10	 mov	 QWORD PTR [rsp+16], rdx
+  0000a	48 89 4c 24 08	 mov	 QWORD PTR [rsp+8], rcx
+  0000f	55		 push	 rbp
+  00010	57		 push	 rdi
+  00011	48 81 ec 08 01
+	00 00		 sub	 rsp, 264		; 00000108H
+  00018	48 8d 6c 24 20	 lea	 rbp, QWORD PTR [rsp+32]
+  0001d	48 8d 0d 00 00
+	00 00		 lea	 rcx, OFFSET FLAT:__7BE10056_cMP2@c
+  00024	e8 00 00 00 00	 call	 __CheckForDebuggerJustMyCode
+  00029	90		 npad	 1
+
+; 17   :     for (long long int i = 0; i < size; i++) {
+
+  0002a	48 c7 45 08 00
+	00 00 00	 mov	 QWORD PTR i$1[rbp], 0
+  00032	eb 0b		 jmp	 SHORT $LN4@c_imgCvtGr
+$LN2@c_imgCvtGr:
+  00034	48 8b 45 08	 mov	 rax, QWORD PTR i$1[rbp]
+  00038	48 ff c0	 inc	 rax
+  0003b	48 89 45 08	 mov	 QWORD PTR i$1[rbp], rax
+$LN4@c_imgCvtGr:
+  0003f	48 8b 85 10 01
+	00 00		 mov	 rax, QWORD PTR size$[rbp]
+  00046	48 39 45 08	 cmp	 QWORD PTR i$1[rbp], rax
+  0004a	7d 33		 jge	 SHORT $LN3@c_imgCvtGr
+
+; 18   :         IntegerImage[i] = (uint8_t)llround(image[i] * 255.0);
+
+  0004c	48 8b 85 00 01
+	00 00		 mov	 rax, QWORD PTR image$[rbp]
+  00053	48 8b 4d 08	 mov	 rcx, QWORD PTR i$1[rbp]
+  00057	f2 0f 10 04 c8	 movsd	 xmm0, QWORD PTR [rax+rcx*8]
+  0005c	f2 0f 59 05 00
+	00 00 00	 mulsd	 xmm0, QWORD PTR __real@406fe00000000000
+  00064	ff 15 00 00 00
+	00		 call	 QWORD PTR __imp_llround
+  0006a	48 8b 4d 08	 mov	 rcx, QWORD PTR i$1[rbp]
+  0006e	48 8b 95 08 01
+	00 00		 mov	 rdx, QWORD PTR IntegerImage$[rbp]
+  00075	48 03 d1	 add	 rdx, rcx
+  00078	48 8b ca	 mov	 rcx, rdx
+  0007b	88 01		 mov	 BYTE PTR [rcx], al
+
+; 19   :     }
+
+  0007d	eb b5		 jmp	 SHORT $LN2@c_imgCvtGr
+$LN3@c_imgCvtGr:
+
+; 20   : }
+
+  0007f	48 8d a5 e8 00
+	00 00		 lea	 rsp, QWORD PTR [rbp+232]
+  00086	5f		 pop	 rdi
+  00087	5d		 pop	 rbp
+  00088	c3		 ret	 0
+c_imgCvtGrayDoubleToInt ENDP

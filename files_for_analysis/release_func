@@ -1,0 +1,52 @@
+
+; 16   : void c_imgCvtGrayDoubleToInt(double* image, uint8_t* IntegerImage, long long int size) {
+
+$LN14:
+  00000	40 53		 push	 rbx
+  00002	55		 push	 rbp
+  00003	56		 push	 rsi
+  00004	57		 push	 rdi
+  00005	48 83 ec 38	 sub	 rsp, 56			; 00000038H
+  00009	33 db		 xor	 ebx, ebx
+  0000b	49 8b f8	 mov	 rdi, r8
+  0000e	48 8b f2	 mov	 rsi, rdx
+  00011	48 8b e9	 mov	 rbp, rcx
+
+; 17   :     for (long long int i = 0; i < size; i++) {
+
+  00014	49 3b d8	 cmp	 rbx, r8
+  00017	7d 37		 jge	 SHORT $LN3@c_imgCvtGr
+  00019	0f 29 74 24 20	 movaps	 XMMWORD PTR [rsp+32], xmm6
+  0001e	f2 0f 10 35 00
+	00 00 00	 movsd	 xmm6, QWORD PTR __real@406fe00000000000
+  00026	66 66 0f 1f 84
+	00 00 00 00 00	 npad	 10
+$LL4@c_imgCvtGr:
+
+; 18   :         IntegerImage[i] = (uint8_t)llround(image[i] * 255.0);
+
+  00030	f2 0f 10 44 dd
+	00		 movsd	 xmm0, QWORD PTR [rbp+rbx*8]
+  00036	f2 0f 59 c6	 mulsd	 xmm0, xmm6
+  0003a	ff 15 00 00 00
+	00		 call	 QWORD PTR __imp_llround
+  00040	88 04 33	 mov	 BYTE PTR [rbx+rsi], al
+  00043	48 ff c3	 inc	 rbx
+  00046	48 3b df	 cmp	 rbx, rdi
+  00049	7c e5		 jl	 SHORT $LL4@c_imgCvtGr
+
+; 17   :     for (long long int i = 0; i < size; i++) {
+
+  0004b	0f 28 74 24 20	 movaps	 xmm6, XMMWORD PTR [rsp+32]
+$LN3@c_imgCvtGr:
+
+; 19   :     }
+; 20   : }
+
+  00050	48 83 c4 38	 add	 rsp, 56			; 00000038H
+  00054	5f		 pop	 rdi
+  00055	5e		 pop	 rsi
+  00056	5d		 pop	 rbp
+  00057	5b		 pop	 rbx
+  00058	c3		 ret	 0
+c_imgCvtGrayDoubleToInt ENDP

@@ -19,14 +19,14 @@ $$i = \lfloor f \times 255 \rfloor$$
 ## Execution Time Comparison (Average of 30 Runs)
 
 ### Debug Mode
-| Image Size ($W \times H$) | Total Pixels | C Kernel Avg Time (ms) | x86-64 ASM Kernel Avg Time (ms) | Correctness Check |
+| Image Size ($W \times H$) | Total Pixels | x86-64 ASM Avg Time (ms) | C Avg Time (ms) | Correctness Check |
 | :--- | :--- | :--- | :--- | :--- |
 | $10 \times 10$ | 100 | `0.000093` | `0.000603` | PASS |
 | $100 \times 100$ | 10,000 | `0.004700` | `0.043003` | PASS |
 | $1000 \times 1000$ | 1,000,000 | `0.747603` | `4.338580` | PASS |
 
 ### Release Mode
-| Image Size ($W \times H$) | Total Pixels | C Kernel Avg Time (ms) | x86-64 ASM Kernel Avg Time (ms) | Correctness Check |
+| Image Size ($W \times H$) | Total Pixels | x86-64 ASM Avg Time (ms) | C Avg Time (ms) | Correctness Check |
 | :--- | :--- | :--- | :--- | :--- |
 | $10 \times 10$ | 100 | `0.000090` | `0.000380` | PASS |
 | $100 \times 100$ | 10,000 | `0.006670` | `0.030837` | PASS |
@@ -51,5 +51,5 @@ $$i = \lfloor f \times 255 \rfloor$$
 ---
 
 ## Demo Video
-* **Video Walkthrough (5–10 mins):** [Insert Link to Video (YouTube / Google Drive / OneDrive)]
+* **Video:** https://youtu.be/4XhZfmPEWsw
 
